@@ -1,0 +1,97 @@
+magna-carta-human-rights/
+│
+├── README.md
+├── requirements.txt
+└── generate_worksheet.py
+fpdf
+
+from fpdf import FPDF
+
+# --- Create a PDF class ---
+class PDF(FPDF):
+    def header(self):
+        self.set_font("Helvetica", "B", 14)
+        self.cell(0, 10, "Tracing the Legacy of the Magna Carta and Human Rights", ln=True, align="C")
+        self.ln(5)
+        self.set_font("Helvetica", "", 10)
+        self.multi_cell(0, 8, "Based on: The Story of Our Freedom – Australian Human Rights Commission\nhttps://humanrights.gov.au/magnacarta/infographic/")
+        self.ln(5)
+
+# --- Initialize PDF ---
+pdf = PDF()
+pdf.add_page()
+pdf.set_auto_page_break(auto=True, margin=15)
+pdf.set_font("Helvetica", "", 11)
+
+# --- Worksheet Content ---
+content = """
+Name: ____________________________      Date: ________________________
+
+PART 1: EXPLORE THE INFOGRAPHIC
+1. What are the four big ideas that come from the Magna Carta?
+a) ____________________________________________
+b) ____________________________________________
+c) ____________________________________________
+d) ____________________________________________
+
+2. Write one interesting fact you learned about the Magna Carta or its influence:
+__________________________________________________________
+__________________________________________________________
+
+PART 2: CHOOSE A BIG IDEA
+Select one idea: ☐ Limits on government  ☐ Government by consent  ☐ Rule of law  ☐ Justice
+Chosen idea: ____________________________________________
+
+PART 3: TIMELINE OF FREEDOM
+Use the infographic to trace the development of your chosen idea through history.
+
+| Date / Period | Event or Document | Contribution to Human Rights / Your Idea |
+|----------------|-------------------|-------------------------------------------|
+| 1215 | Magna Carta | _______________________________________________ |
+|      |               |                                               |
+|      |               |                                               |
+|      |               |                                               |
+
+Reflection: How does this timeline show the growth of your chosen idea?
+__________________________________________________________
+__________________________________________________________
+
+PART 4: RESEARCH & REFLECTION
+a. How is your chosen idea shown in the Magna Carta (1215)?
+__________________________________________________________
+__________________________________________________________
+
+b. Name one later milestone where this idea developed:
+Event: ____________________________________________
+How does it build on the same idea?
+__________________________________________________________
+__________________________________________________________
+
+c. Modern connection: Give one example where this idea is upheld and one where it is under threat.
+Upheld: ____________________________________________
+__________________________________________________________
+Under threat: ____________________________________________
+__________________________________________________________
+
+PART 5: CREATIVE RESPONSE
+Create a visual summary (poster, infographic, or slide) showing your chosen idea, its historical development, and modern relevance.
+
+PART 6: DISCUSSION
+1. How far has your chosen idea progressed since 1215?
+__________________________________________________________
+2. What challenges remain to protect this idea today?
+__________________________________________________________
+3. How can people or organisations help defend it?
+__________________________________________________________
+
+EXTENSION (Optional)
+Find a modern human rights case or law in Australia related to your idea.
+How does it connect to the Magna Carta’s legacy?
+__________________________________________________________
+__________________________________________________________
+"""
+
+pdf.multi_cell(0, 8, content)
+pdf.output("Magna_Carta_Human_Rights_Worksheet.pdf")
+
+print("✅ Worksheet PDF created successfully! -> Magna_Carta_Human_Rights_Worksheet.pdf")
